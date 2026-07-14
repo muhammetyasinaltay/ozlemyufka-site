@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f7f1e4;
+  --paper: #ffffff;
+  --ink: #2a2018;
+  --ink-soft: #5b4e42;
+  --clay: #a8462d;
+  --clay-dark: #8a3720;
+  --wheat: #c9982f;
+  --olive: #5b6b45;
+  --line: rgba(42, 32, 24, 0.12);
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-clay: var(--clay);
+  --color-clay-dark: var(--clay-dark);
+  --color-wheat: var(--wheat);
+  --color-olive: var(--olive);
+  --color-line: var(--line);
+  --font-sans: var(--font-work-sans);
+  --font-serif: var(--font-fraunces);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-work-sans), sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-fraunces), serif;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+::selection {
+  background: rgba(168, 70, 45, 0.18);
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    max-width: 1180px;
+    padding-inline: 24px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--clay);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+  .btn-clay {
+    background: var(--clay);
+    color: #fff;
+  }
+  .btn-clay:hover {
+    background: var(--clay-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(168, 70, 45, 0.25);
+  }
+  .btn-outline {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .btn-outline:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+}
